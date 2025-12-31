@@ -1,0 +1,281 @@
+<!doctype html>
+<htmllang="zh-TW"><head>
+<meta charset="utf-8">
+<title>upload.php</title>
+</head>
+ 
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>葬送的芙莉蓮 | Frieren: Beyond Journey's End</title>
+    <!-- 引入 Tailwind CSS 進行快速排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定義字體與樣式微調 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 模擬魔法光暈效果 */
+        .magic-glow {
+            box-shadow: 0 4px 20px rgba(169, 218, 255, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .magic-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(169, 218, 255, 0.6);
+        }
+
+        /* 導覽列特效 */
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #a4b6c9;
+            transition: width 0.3s;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        /* 背景裝飾 */
+        .bg-pattern {
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head> <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>葬送的芙莉蓮 | Frieren: Beyond Journey's End</title>
+    <!-- 引入 Tailwind CSS 進行快速排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定義字體與樣式微調 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 模擬魔法光暈效果 */
+        .magic-glow {
+            box-shadow: 0 4px 20px rgba(169, 218, 255, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .magic-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(169, 218, 255, 0.6);
+        }
+
+        /* 導覽列特效 */
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #a4b6c9;
+            transition: width 0.3s;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        /* 背景裝飾 */
+        .bg-pattern {
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<bodyclass="bg-pattern">
+ <!-- 導覽列 -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-slate-700 serif-font tracking-widest">
+                FRIEREN
+            </div>
+            <div class="hidden md:flex space-x-8 text-slate-600 font-medium">
+                <a href="#home" class="nav-item hover:text-slate-900 transition">主頁</a>
+                <a href="#characters" class="nav-item hover:text-slate-900 transition">人物介紹</a>
+                <a href="#appreciation" class="nav-item hover:text-slate-900 transition">動畫鑑賞</a>
+            </div>
+            <!-- 手機版選單按鈕 (簡單版) -->
+            <button class="md:hidden text-slate-600" onclick="alert('請使用電腦版瀏覽以獲得最佳體驗')">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 主頁 Hero Section -->
+    <header id="home" class="relative bg-gradient-to-b from-slate-50 to-white py-24 md:py-32 overflow-hidden">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-xl md:text-2xl text-slate-500 mb-4 tracking-[0.2em]">葬送のフリーレン</h2>
+            <h1 class="text-5xl md:text-7xl font-bold text-slate-800 mb-8 serif-font">葬送的芙莉蓮</h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10">
+                一段關於「結束」之後的旅程。<br>
+                從離別開始，學會如何去愛與記憶。
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#characters" class="bg-slate-800 text-white px-8 py-3 rounded-full hover:bg-slate-700 transition shadow-lg">認識角色</a>
+                <a href="#appreciation" class="bg-white text-slate-800 border border-slate-200 px-8 py-3 rounded-full hover:bg-slate-50 transition shadow-sm">閱讀心得</a>
+            </div>
+        </div>
+        
+        <!-- 裝飾圓圈 -->
+        <div class="absolute top-10 left-10 w-32 h-32 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div class="absolute top-10 right-10 w-32 h-32 bg-purple-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+    </header>
+
+    <!-- 人物介紹 Section -->
+    <section id="characters" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-800 serif-font mb-4">人物介紹</h2>
+                <div class="w-16 h-1 bg-slate-300 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- 芙莉蓮 -->
+                <div class="magic-glow bg-white rounded-xl p-6 border border-slate-100">
+                    <div class="h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-slate-400 overflow-hidden"> <img src="Screenshot 2025-12-31 210735.png" width="189" height="174" alt=""/><img src="https://placehold.co/600x400/eef2f6/94a3b8?text=Frieren" alt="芙莉蓮" class="object-cover w-full h-full opacity-80">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">芙莉蓮 (Frieren)</h3>
+                    <p class="text-sm text-slate-500 mb-3">精靈魔法師</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        她是勇者隊伍中的魔法師，與勇者希梅爾等人一起擊敗了魔王。希梅爾死後，為了更了解人類，她與費倫和史塔克一起踏上前往「魂眠之地」奧雷奧爾的旅程。
+                    </p>
+                </div>
+
+                <!-- 希梅爾 -->
+                <div class="magic-glow bg-white rounded-xl p-6 border border-slate-100">
+                    <div class="h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-slate-400 overflow-hidden"> <img src="Screenshot 2025-12-31 211214.png" width="196" height="203" alt=""/><img src="https://placehold.co/600x400/eef2f6/94a3b8?text=Himmel" alt="希梅爾" class="object-cover w-full h-full opacity-80">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">希梅爾 (Himmel)</h3>
+                    <p class="text-sm text-slate-500 mb-3">勇者</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        擊敗魔王的勇者。在夥伴的幫助下開創了和平時代。他充滿自信且善良，其逝世成為芙莉蓮決心了解人類的契機。
+                    </p>
+                </div>
+
+                <!-- 海特 -->
+                <div class="magic-glow bg-white rounded-xl p-6 border border-slate-100">
+                    <div class="h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-slate-400 overflow-hidden">
+                        <img src="https://placehold.co/600x400/eef2f6/94a3b8?text=Heiter" alt="海特" class="object-cover w-full h-full opacity-80"><img src="Screenshot 2025-12-31 211222.png" width="200" height="174" alt=""/>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">海特 (Heiter)</h3>
+                    <p class="text-sm text-slate-500 mb-3">僧侶</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        勇者小隊的僧侶，嗜酒。晚年成為聖都主教並收養了戰災孤兒費倫。臨終前託付芙莉蓮照顧並教導費倫魔法。
+                    </p>
+                </div>
+
+                <!-- 艾森 -->
+                <div class="magic-glow bg-white rounded-xl p-6 border border-slate-100">
+                    <div class="h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-slate-400 overflow-hidden"> <img src="Screenshot 2025-12-31 211156.png" width="130" height="125" alt=""/><img src="https://placehold.co/600x400/eef2f6/94a3b8?text=Eisen" alt="艾森" class="object-cover w-full h-full opacity-80">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">艾森 (Eisen)</h3>
+                    <p class="text-sm text-slate-500 mb-3">矮人戰士</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        沈默寡言的強大戰士。壽命比人類長但比精靈短。收了史塔克為徒，將其培養成能夠獨當一面的戰士。
+                    </p>
+                </div>
+
+                <!-- 費倫 -->
+                <div class="magic-glow bg-white rounded-xl p-6 border border-slate-100">
+                    <div class="h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-slate-400 overflow-hidden"> <img src="Screenshot 2025-12-31 211144.png" width="130" height="139" alt=""/><img src="https://placehold.co/600x400/eef2f6/94a3b8?text=Fern" alt="費倫" class="object-cover w-full h-full opacity-80">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">費倫 (Fern)</h3>
+                    <p class="text-sm text-slate-500 mb-3">人類魔法師</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        戰爭孤兒，被海特撫養長大。現為芙莉蓮的弟子，個性冷靜、吐槽精準，擁有卓越的魔法天賦。
+                    </p>
+                </div>
+
+                <!-- 史塔克 -->
+                <div class="magic-glow bg-white rounded-xl p-6 border border-slate-100">
+                    <div class="h-48 bg-slate-100 rounded-lg mb-4 flex items-center justify-center text-slate-400 overflow-hidden"> <img src="Screenshot 2025-12-31 211127.png" width="130" height="132" alt=""/><img src="https://placehold.co/600x400/eef2f6/94a3b8?text=Stark" alt="史塔克" class="object-cover w-full h-full opacity-80">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">史塔克 (Stark)</h3>
+                    <p class="text-sm text-slate-500 mb-3">人類戰士</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        艾森的弟子。雖然性格膽小，但擁有強大的實力。在艾森的指導下加入芙莉蓮的隊伍，擔任前衛。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 動畫鑑賞 Section -->
+    <section id="appreciation" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-800 serif-font mb-4">動畫鑑賞</h2>
+                <div class="w-16 h-1 bg-slate-300 mx-auto"></div>
+            </div>
+
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100">
+                <blockquote class="text-xl md:text-2xl font-serif text-slate-700 mb-8 leading-relaxed text-center italic">
+                    「《葬送的芙莉蓮》教會我有些人是在離開生命後，才意識到自己有多在乎。」
+                </blockquote>
+
+                <div class="prose prose-slate mx-auto text-slate-600 leading-8">
+                    <p class="mb-6">
+                        「我明明一直都知道人類的生命很短，為什麼沒有想過去多加了解呢？」這句話是芙莉蓮在希梅爾葬禮上的痛哭與悔恨。
+                    </p>
+                    <p class="mb-6">
+                        與多數作品不同，《葬送的芙莉蓮》是從「結束長達數十年的冒險旅程」展開的故事。當勇者一行人將魔王打倒，眾人迎接和平的日常，冒險夥伴們也將面臨離別。你不一定會被主角的熱血所吸引，但卻會跟著主角一起被周遭人的情緒所渲染，漸漸被溫柔的情感融化。
+                    </p>
+                    <h4 class="text-lg font-bold text-slate-800 mt-8 mb-4">我們都是這樣，從離別開始學會如何去活</h4>
+                    <p>
+                        長達數十年的冒險對人類的壽命來說是漫長、佔有一席之地，但對於壽命久遠的精靈而言連百分之一都不到。在面對勇者希梅爾的離世時，回憶卻突如其來地襲來，那些看似平淡日常卻又忍不住噗哧而笑的旅途，都成為讓芙莉蓮體驗從擁有過、再到失去的感受。這是一部陪你前行、重新面對失去與擁有的作品。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="mb-4 text-lg font-serif">葬送的芙莉蓮</p>
+            <div class="flex justify-center space-x-4 mb-8">
+                <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+            </div>
+            <p class="text-sm text-slate-500">
+                &copy; 2024 網頁製作練習作品 | 內容引用自《葬送的芙莉蓮》
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
